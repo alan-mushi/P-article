@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Article Slider settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>Article Slider</h1>
+  <p>Open an article and press the toolbar button, or Alt+Shift+S. A slider appears above the text: drag it to the time you have. Press again to take it away.</p>
+  <form id="form">
+    <h2>Model</h2>
+    <label>Provider
+      <select name="provider">
+        <option value="anthropic">Claude</option>
+        <option value="other">Other, OpenAI-compatible</option>
+      </select>
+    </label>
+    <fieldset data-for="anthropic">
+      <label>Claude API key
+        <input name="anthropicKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      </label>
+      <p class="hint">Create one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. API use is billed there.</p>
+      <label>Model <select name="anthropicModel"></select></label>
+    </fieldset>
+    <fieldset data-for="other">
+      <label>Address
+        <input name="baseUrl" type="url" spellcheck="false" placeholder="http://localhost:11434/v1">
+      </label>
+      <p class="hint">Works with OpenAI, Mistral, OpenRouter, or a model on your computer through Ollama. Your browser will ask you to allow this address.</p>
+      <label>Model name <input name="model" autocomplete="off" spellcheck="false"></label>
+      <label>API key, if it needs one <input name="key" type="password" autocomplete="off" spellcheck="false"></label>
+    </fieldset>
+    <h2>Reading</h2>
+    <label>Open articles on
+      <select name="startAt">
+        <option value="original">The original</option>
+        <option value="points">Key points</option>
+        <option value="minutes">A reading time</option>
+      </select>
+    </label>
+    <label id="startMinutes">Minutes
+      <input name="minutes" type="number" min="1" max="120" step="1" value="5">
+    </label>
+    <p class="hint" id="startHint"></p>
+    <label>Your reading speed, in words per minute
+      <input name="wpm" type="number" min="80" max="1000" step="1" required>
+    </label>
+    <p class="hint">238 is the average for non-fiction. Every time on the slider is worked out from this.</p>
+    <h2>Your instructions</h2>
+    <label>Anything you want every shortened version to follow
+      <textarea name="instructions" rows="4" placeholder="Keep the author's jokes. Always give figures with their source."></textarea>
+    </label>
+    <button>Save and test</button>
+    <p id="result" role="status"></p>
+  </form>
+  <section aria-labelledby="knownTitle">
+    <h2 id="knownTitle">Topics you know</h2>
+    <p class="hint">Shortened versions skip explanations of these, in every article. Unticking a topic in an article adds it here. Changes to this list are saved at once.</p>
+    <ul id="known"></ul>
+    <form id="add"><input name="topic" aria-label="A topic you know" placeholder="How inflation works" autocomplete="off"><button>Add</button></form>
+  </section>
+  <p class="hint">Your key, instructions and topics are stored only in this browser. When you shorten an article or open its list of topics, the text, your instructions and your topics go to the provider you chose, and nowhere else.</p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

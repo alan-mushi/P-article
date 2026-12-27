@@ -1,0 +1,50 @@
+/* The control looks the same on every site, in a light and a dark version, so it is recognized at a glance.
+   Only its width comes from the article it sits in. The article's text keeps the site's own look. */
+:host { direction: ltr; }
+.strip, .strip * { box-sizing: border-box; }
+.strip {
+  color-scheme: light;
+  --bg: #fff; --fg: #1b2326; --soft: #5a676c; --edge: #c3cecf; --rail: #d3dcdc; --main: #0b6158; --hover: #eaf1f0;
+  box-sizing: border-box; position: relative; inset: auto; width: auto; height: auto; margin: 0; padding: 0 8px 0 12px; overflow: visible;
+  border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--fg); box-shadow: 0 1px 5px #0000001f;
+  font: 13px/20px Inter, system-ui, sans-serif; letter-spacing: 0; text-align: left;
+}
+.strip.dark { color-scheme: dark; --bg: #1f2629; --fg: #eef3f3; --soft: #a4b1b5; --edge: #465257; --rail: #465257; --main: #6fdcc9; --hover: #333d41; box-shadow: 0 1px 6px #0007; }
+.strip.stuck { position: fixed; z-index: 2147483647; }
+.strip-line { container-type: inline-size; display: flex; align-items: center; gap: 14px; height: 30px; }
+.strip-stops { position: relative; flex: 1; height: 100%; margin-right: var(--last, 0px); }
+.strip-rail { position: absolute; top: 14px; left: 6px; right: 6px; height: 2px; background: var(--rail); }
+.strip-rail i { display: block; width: calc(var(--at) * 100%); height: 100%; background: var(--main); }
+.strip-stop { position: absolute; top: 5px; left: calc(6px + var(--p) * (100% - 12px)); padding: 0 8px 0 12px; background: var(--bg); white-space: nowrap; color: var(--soft); }
+.strip-stop::before { content: ""; position: absolute; left: -3px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--soft); }
+.strip-stop.past::before { background: var(--main); }
+.strip-stop.on { padding-left: 15px; color: var(--fg); font-weight: 700; }
+.strip-knob { position: absolute; z-index: 2; top: 8px; left: calc(var(--at) * (100% - 12px) - 1px); width: 14px; height: 14px; border-radius: 50%; background: var(--main); box-shadow: 0 0 0 3px var(--bg); pointer-events: none; }
+.strip input[type=range] { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; appearance: none; }
+.strip input[type=range]::-webkit-slider-thumb { appearance: none; width: 12px; height: 30px; }
+.strip input[type=range]::-moz-range-thumb { width: 12px; height: 30px; border: 0; }
+.strip input[type=range]:focus-visible ~ .strip-knob { outline: 2px solid var(--main); outline-offset: 3px; }
+
+.strip-toggle { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -4px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+.strip-toggle:hover, .strip-toggle[aria-expanded=true] { background: var(--hover); }
+.strip-toggle[data-off]::after { content: attr(data-off); position: absolute; top: 0; right: -5px; min-width: 15px; padding: 0 3px; border-radius: 8px; background: var(--main); color: var(--bg); font-size: 10px; font-weight: 700; line-height: 15px; }
+.strip-topics { padding: 2px 0 8px; }
+.strip-topics[hidden] { display: none; }
+.strip-topics p:empty { display: none; }
+.strip-topics p { margin: 3px 0 0; font: inherit; color: var(--soft); }
+.strip-topics ul { columns: 220px 2; column-gap: 24px; margin: 0; padding: 0; list-style: none; }
+.strip-topics label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; break-inside: avoid; }
+.strip-topics input { width: 15px; height: 15px; margin: 0; accent-color: var(--main); }
+
+/* Only when there is something the reader has to do */
+.strip-message { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 2px 0 8px; }
+.strip-message[hidden] { display: none; }
+.strip-message span { flex: 1 1 200px; }
+button.act { padding: 3px 10px; border: 1px solid var(--main); border-radius: 6px; background: none; color: var(--main); font: inherit; font-weight: 600; cursor: pointer; }
+button.act:hover { background: var(--hover); }
+button:focus-visible, .strip-topics input:focus-visible { outline: 2px solid var(--main); outline-offset: 1px; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A narrow column has room for the chosen time and the original */
+@container (max-width: 400px) { .strip-stop:not(.on, .last) { color: transparent; padding: 0; width: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .strip * { transition: none !important; } }

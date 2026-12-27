@@ -1,0 +1,13 @@
+/* Added to the website while the slider is on it. Everything here depends on an attribute that only the
+   extension sets, so nothing changes for the rest of the page. */
+[data-article-slider=off] { display: none !important; }
+[data-article-slider=on] { overflow-anchor: none !important; }
+[data-article-slider=coming], [data-article-slider=settling] { --article-slider-tint: color-mix(in srgb, #22b8a2 26%, transparent); border-radius: 2px !important; background-color: var(--article-slider-tint) !important; box-shadow: 0 0 0 7px var(--article-slider-tint) !important; }
+[data-article-slider=settling] { --article-slider-tint: transparent; transition: background-color .8s, box-shadow .8s !important; }
+[data-article-slider=going], [data-article-slider=going] * { text-decoration: line-through !important; }
+[data-article-slider=going] { border-radius: 2px !important; opacity: .55 !important; background-color: color-mix(in srgb, currentColor 14%, transparent) !important; box-shadow: 0 0 0 7px color-mix(in srgb, currentColor 14%, transparent) !important; }
+[data-article-slider=wait] {
+  --article-slider-dim: rgb(0 0 0 / .36);
+  mask-image: linear-gradient(90deg, var(--article-slider-dim) calc(var(--article-slider-light, 0px) - 190px), rgb(0 0 0 / calc(.36 + .4 * var(--article-slider-lit, 0))) var(--article-slider-light, 0px), var(--article-slider-dim) calc(var(--article-slider-light, 0px) + 130px)) !important;
+}
+@media (prefers-reduced-motion: reduce) { [data-article-slider] { transition: none !important; } }

@@ -1,0 +1,29 @@
+# Run by hand from the Actions tab. Publishes the version in static/manifest.json.
+name: Release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version static/manifest.json)
+          gh release create "v$version" artifacts/article-slider.zip \
+            --target "$GITHUB_SHA" \
+            --title "Article Slider $version" \
+            --notes "Download \`article-slider.zip\` below. [How to install it](https://github.com/$GITHUB_REPOSITORY#install)"

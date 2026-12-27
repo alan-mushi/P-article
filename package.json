@@ -1,0 +1,22 @@
+{
+  "name": "article-slider",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "package": "npm run build && web-ext build -s dist -a artifacts -n article-slider.zip -o",
+    "test": "node --test test/unit/*.test.js",
+    "test:browser": "node test/browser/chromium.js && node test/browser/sites.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@mozilla/readability": "^0.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "selenium-webdriver": "^4.55.0",
+    "web-ext": "^10.10.0"
+  }
+}
